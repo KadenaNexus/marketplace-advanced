@@ -43,7 +43,7 @@ export const isToken = (code) => !!tokenSymbol(code);
 /** A Kadena principal account: k:<64 hex> (Linx and most wallets), or a w:/r:/c:/u: principal. */
 export const KADENA_ACCOUNT = /^(k:[0-9a-f]{64}|[wrcu]:[A-Za-z0-9_\-.:]{3,256})$/;
 
-const apis = () => (process.env.TOKEN_CHAIN_API || process.env.ALERTS_CHAIN_API || "https://api.chainweb-community.org,https://chainweb.chaddex.com,https://api.chainweb.com")
+const apis = () => (process.env.TOKEN_CHAIN_API || process.env.ALERTS_CHAIN_API || "https://api.chainweb-community.org,https://chainweb.eckowallet.com,https://api.chainweb.com")
   .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 
 async function local(code, chainId) {

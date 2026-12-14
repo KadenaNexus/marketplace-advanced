@@ -21,7 +21,7 @@
  *   ALERTS_DIGEST_HOUR_UTC hour the daily summary goes out, default 6 (09:00 Riyadh)
  *   ALERTS_ENABLED=false  switch everything off without removing the key
  *   ALERTS_MAIL_LOG       write emails to this JSONL file instead of sending (testing)
- *   ALERTS_CHAIN_API      comma-separated Chainweb base URLs (default: community, chaddex, kadena)
+ *   ALERTS_CHAIN_API      comma-separated Chainweb base URLs (default: community, eckoWALLET, kadena)
  */
 import { isToken } from "./tokens.js";
 import crypto from "crypto";
@@ -44,7 +44,7 @@ const cfg = () => ({
   digestHour: Number(env("ALERTS_DIGEST_HOUR_UTC", "6")),
   off: env("ALERTS_ENABLED", "true").toLowerCase() === "false",
   contract: `${env("VITE_CONTRACT_NAMESPACE", "free")}.${env("VITE_CONTRACT_MODULE", "p2p-escrow-v10")}`,
-  apis: env("ALERTS_CHAIN_API", "https://api.chainweb-community.org,https://chainweb.chaddex.com,https://api.chainweb.com")
+  apis: env("ALERTS_CHAIN_API", "https://api.chainweb-community.org,https://chainweb.eckowallet.com,https://api.chainweb.com")
     .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean),
 });
 export const mailConfig = () => cfg();
