@@ -24,7 +24,7 @@ const env = (k, d) => (process.env[k] && process.env[k].trim() !== "" ? process.
 export const chainConfig = () => ({
   contract: `${env("VITE_CONTRACT_NAMESPACE", "free")}.${env("VITE_CONTRACT_MODULE_V11", "p2p-escrow-v11")}`,
   chains: env("V11_CHAINS", V11_CHAINS.join(",")).split(",").map((s) => s.trim()).filter(Boolean),
-  apis: env("ALERTS_CHAIN_API", "https://api.chainweb-community.org,https://chainweb.chaddex.com,https://api.chainweb.com")
+  apis: env("ALERTS_CHAIN_API", "https://api.chainweb-community.org,https://chainweb.eckowallet.com")
     .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean),
 });
 
