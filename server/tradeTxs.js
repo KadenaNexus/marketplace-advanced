@@ -28,7 +28,7 @@ const env = (k, d) => (process.env[k] ?? d);
 const cfg = () => ({
   contract: `${env("VITE_CONTRACT_NAMESPACE", "free")}.${env("VITE_CONTRACT_MODULE", "p2p-escrow-v10")}`,
   contractV11: `${env("VITE_CONTRACT_NAMESPACE", "free")}.${env("VITE_CONTRACT_MODULE_V11", "p2p-escrow-v11")}`,
-  apis: env("ALERTS_CHAIN_API", "https://api.chainweb-community.org,https://chainweb.eckowallet.com,https://api.chainweb.com")
+  apis: env("ALERTS_CHAIN_API", "https://api.chainweb-community.org,https://chainweb.eckowallet.com")
     .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean),
 });
 
